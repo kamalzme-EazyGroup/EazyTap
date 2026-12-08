@@ -10,13 +10,13 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.18"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
       card_leads: {
         Row: {
-          answers: Json
+          answers: NonNullable<Json>
           card_id: string
           company: string
           created_at: string
@@ -27,8 +27,9 @@ export type Database = {
           owner_id: string
           phone: string
         }
+        ComputedFields: never
         Insert: {
-          answers?: Json
+          answers?: NonNullable<Json>
           card_id: string
           company?: string
           created_at?: string
@@ -40,7 +41,7 @@ export type Database = {
           phone?: string
         }
         Update: {
-          answers?: Json
+          answers?: NonNullable<Json>
           card_id?: string
           company?: string
           created_at?: string
@@ -64,15 +65,16 @@ export type Database = {
       card_templates: {
         Row: {
           created_at: string
-          design: Json
+          design: NonNullable<Json>
           id: string
           name: string
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          design?: Json
+          design?: NonNullable<Json>
           id?: string
           name?: string
           updated_at?: string
@@ -80,7 +82,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          design?: Json
+          design?: NonNullable<Json>
           id?: string
           name?: string
           updated_at?: string
@@ -94,11 +96,11 @@ export type Database = {
           avatar_url: string | null
           bio: string | null
           collect_contacts: boolean
-          collect_fields: Json
+          collect_fields: NonNullable<Json>
           company: string | null
           cover_url: string | null
           created_at: string
-          custom_fields: Json
+          custom_fields: NonNullable<Json>
           email: string | null
           font: string
           full_name: string
@@ -106,24 +108,25 @@ export type Database = {
           job_title: string | null
           label: string
           phone: string | null
-          qr_settings: Json
+          qr_settings: NonNullable<Json>
           slug: string
-          socials: Json
+          socials: NonNullable<Json>
           theme: string
           updated_at: string
           user_id: string
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           avatar_url?: string | null
           bio?: string | null
           collect_contacts?: boolean
-          collect_fields?: Json
+          collect_fields?: NonNullable<Json>
           company?: string | null
           cover_url?: string | null
           created_at?: string
-          custom_fields?: Json
+          custom_fields?: NonNullable<Json>
           email?: string | null
           font?: string
           full_name?: string
@@ -131,9 +134,9 @@ export type Database = {
           job_title?: string | null
           label?: string
           phone?: string | null
-          qr_settings?: Json
+          qr_settings?: NonNullable<Json>
           slug: string
-          socials?: Json
+          socials?: NonNullable<Json>
           theme?: string
           updated_at?: string
           user_id: string
@@ -144,11 +147,11 @@ export type Database = {
           avatar_url?: string | null
           bio?: string | null
           collect_contacts?: boolean
-          collect_fields?: Json
+          collect_fields?: NonNullable<Json>
           company?: string | null
           cover_url?: string | null
           created_at?: string
-          custom_fields?: Json
+          custom_fields?: NonNullable<Json>
           email?: string | null
           font?: string
           full_name?: string
@@ -156,9 +159,9 @@ export type Database = {
           job_title?: string | null
           label?: string
           phone?: string | null
-          qr_settings?: Json
+          qr_settings?: NonNullable<Json>
           slug?: string
-          socials?: Json
+          socials?: NonNullable<Json>
           theme?: string
           updated_at?: string
           user_id?: string
@@ -177,6 +180,7 @@ export type Database = {
           organization_id: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           can_add?: boolean
           can_delete?: boolean
@@ -214,6 +218,7 @@ export type Database = {
           organization_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -242,6 +247,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -256,17 +262,18 @@ export type Database = {
       }
       site_settings: {
         Row: {
-          data: Json
+          data: NonNullable<Json>
           id: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          data?: Json
+          data?: NonNullable<Json>
           id?: number
           updated_at?: string
         }
         Update: {
-          data?: Json
+          data?: NonNullable<Json>
           id?: number
           updated_at?: string
         }
@@ -278,6 +285,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -299,7 +307,7 @@ export type Database = {
         Args: { p_action: string; p_feature: string }
         Returns: boolean
       }
-      is_super_admin: { Args: never; Returns: boolean }
+      is_super_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       set_feature_permissions: {
         Args: {
           p_organization_id: string
